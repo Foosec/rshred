@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      - ..:/workspace:cached,Z
+    devices:
+      - source: "/dev/disk/by-id/ata-SanDisk_SSD_PLUS_240GB_00654f4ea"
+        target: /dev/sdc
+        permissions: rwm

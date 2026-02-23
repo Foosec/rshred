@@ -1,0 +1,9 @@
+/dist/
+/target/
+/Cargo.lock
+
+debug
+target
+
+**/*.rs.bk
+**/mutants.out*/

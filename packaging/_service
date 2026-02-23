@@ -1,0 +1,31 @@
+<services>
+  <!--
+    OBS service file template for rshred.
+    Adjust URL/revision to your upstream.
+  -->
+  <service mode="manual" name="tar_scm">
+    <param name="scm">git</param>
+    <param name="url">https://example.invalid/rshred.git</param>
+    <param name="revision">v0.1.0</param>
+    <param name="match-tag">*</param>
+    <param name="versionformat">@PARENT_TAG@</param>
+    <param name="versionrewrite-pattern">v(\d+\.\d+\.\d+)</param>
+    <param name="versionrewrite-replacement">\1</param>
+    <param name="changesgenerate">enable</param>
+    <param name="changesauthor">you@example.invalid</param>
+  </service>
+
+  <service mode="manual" name="recompress">
+    <param name="file">*.tar</param>
+    <param name="compression">zst</param>
+  </service>
+
+  <service mode="manual" name="set_version"/>
+
+  <service name="cargo_vendor" mode="manual">
+    <param name="src">rshred</param>
+    <param name="compression">zst</param>
+    <param name="update">true</param>
+    <param name="method">registry</param>
+  </service>
+</services>
